@@ -1,0 +1,6 @@
+{
+  "name": "FabTok VPN",
+  "description": "FabTok VPN for Android — Simple access to supported USA and UK VPN locations designed for content creators, social media managers, and international content researchers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
