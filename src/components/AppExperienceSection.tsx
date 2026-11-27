@@ -47,9 +47,12 @@ export function AppExperienceSection({
             <div className="relative mx-auto flex w-full max-w-[380px] items-center justify-center py-4 lg:mx-0">
               {/* Orbital Arc Ring */}
               <svg
+                width="380"
+                height="420"
                 viewBox="0 0 380 420"
                 fill="none"
                 aria-hidden="true"
+                focusable="false"
                 className="pointer-events-none absolute inset-0 h-full w-full"
               >
                 <path
@@ -96,9 +99,12 @@ export function AppExperienceSection({
             <div className="relative mx-auto flex w-full max-w-[380px] items-center justify-center py-4 lg:mx-0">
               {/* Orbital Arc Ring */}
               <svg
+                width="380"
+                height="420"
                 viewBox="0 0 380 420"
                 fill="none"
                 aria-hidden="true"
+                focusable="false"
                 className="pointer-events-none absolute inset-0 h-full w-full"
               >
                 <path

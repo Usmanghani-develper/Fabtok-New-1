@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" fill="none">
+  <defs>
+    <linearGradient id="fabtokIconGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B29AFF" />
+      <stop offset="55%" stop-color="#917BFF" />
+      <stop offset="100%" stop-color="#55C8FF" />
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="10" fill="url(#fabtokIconGrad)" />
+  <path d="M18 7.5L26 11.1V17.4C26 22.3 22.6 26.7 18 28.5C13.4 26.7 10 22.3 10 17.4V11.1L18 7.5Z" fill="#08090D" fill-opacity="0.88" />
+  <path d="M15.2 14.2H21.4V16.4H17.6V18.1H20.6V20.2H17.6V23.4H15.2V14.2Z" fill="url(#fabtokIconGrad)" />
+</svg>

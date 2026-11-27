@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Minus, Plus } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/fabtokData';
 import { toggleFaqIndex } from '../utils/vpnPreview';
@@ -10,7 +9,6 @@ interface FAQSectionProps {
 
 export function FAQSection({ onOpenSupport }: FAQSectionProps) {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
-  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section id="faq" className="relative py-20 sm:py-28">
@@ -64,23 +62,21 @@ export function FAQSection({ onOpenSupport }: FAQSectionProps) {
                   </button>
                 </h3>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={triggerId}
-                      initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      <div className="border-t border-white/[0.06] px-6 pb-5 pt-3.5 text-sm leading-relaxed text-[#A1A1AE]">
-                        {item.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={triggerId}
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="border-t border-white/[0.06] px-6 pb-5 pt-3.5 text-sm leading-relaxed text-[#A1A1AE]">
+                      {item.answer}
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}
@@ -88,13 +84,16 @@ export function FAQSection({ onOpenSupport }: FAQSectionProps) {
 
         <p className="mt-10 text-center text-sm text-[#A1A1AE]">
           Need more help?{' '}
-          <button
-            type="button"
-            onClick={onOpenSupport}
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenSupport();
+            }}
             className="font-semibold text-[#B29AFF] underline decoration-[#B29AFF]/30 underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#917BFF] rounded-sm"
           >
             Contact Support
-          </button>
+          </a>
         </p>
       </div>
     </section>

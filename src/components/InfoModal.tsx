@@ -39,7 +39,7 @@ export function InfoModal({ modalType, onClose }: InfoModalProps) {
         aria-modal="true"
         aria-labelledby="info-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#101116] p-6 text-white shadow-[0_30px_90px_rgba(0,0,0,0.85)] sm:p-7"
+        className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#101116] p-6 text-white shadow-2xl ring-1 ring-white/10 sm:p-7"
       >
         <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
           <div>

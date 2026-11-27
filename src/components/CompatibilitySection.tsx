@@ -7,7 +7,7 @@ function PlatformIcon({ id, active }: { id: string; active: boolean }) {
 
   if (id === 'android') {
     return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={`h-7 w-7 ${colorClass}`} aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" className={`h-7 w-7 ${colorClass}`} aria-hidden="true" focusable="false">
         <path d="M17.523 15.341a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm-11.046 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm11.404-6.02 1.997-3.459a.416.416 0 1 0-.72-.416L17.136 8.95a12.163 12.163 0 0 0-5.136-1.1c-1.85 0-3.6.39-5.136 1.1L4.842 5.446a.416.416 0 1 0-.72.416l1.997 3.459C2.688 11.186.343 14.658 0 18.76h24c-.344-4.102-2.689-7.574-6.119-9.439Z" />
       </svg>
     );
@@ -15,7 +15,7 @@ function PlatformIcon({ id, active }: { id: string; active: boolean }) {
 
   if (id === 'windows') {
     return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={`h-6 w-6 ${colorClass}`} aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className={`h-6 w-6 ${colorClass}`} aria-hidden="true" focusable="false">
         <path d="M3 5.3L10.4 4.3V11.3H3V5.3ZM11.6 4.1L21 2.8V11.3H11.6V4.1ZM3 12.6H10.4V19.6L3 18.6V12.6ZM11.6 12.6H21V21.1L11.6 19.8V12.6Z" />
       </svg>
     );
@@ -23,7 +23,7 @@ function PlatformIcon({ id, active }: { id: string; active: boolean }) {
 
   if (id === 'macos' || id === 'ios') {
     return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className={`h-6 w-6 ${colorClass}`} aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className={`h-6 w-6 ${colorClass}`} aria-hidden="true" focusable="false">
         <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
       </svg>
     );
@@ -31,7 +31,7 @@ function PlatformIcon({ id, active }: { id: string; active: boolean }) {
 
   // Linux terminal / shield emblem
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={`h-6 w-6 ${colorClass}`} aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={`h-6 w-6 ${colorClass}`} aria-hidden="true" focusable="false">
       <rect x="3" y="4" width="18" height="16" rx="3" />
       <path d="M8 10L11 12.5L8 15" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M13 15H16" strokeLinecap="round" />
@@ -111,13 +111,16 @@ export function CompatibilitySection({ onOpenInstallGuide }: CompatibilitySectio
             <ArrowRight className="h-4 w-4 text-[#A1A1AE]" aria-hidden="true" />
           </a>
 
-          <button
-            type="button"
-            onClick={onOpenInstallGuide}
+          <a
+            href="/install"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenInstallGuide();
+            }}
             className="text-sm font-medium text-[#A1A1AE] underline decoration-white/20 underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#917BFF] rounded-sm"
           >
             View Android installation guide
-          </button>
+          </a>
         </div>
       </div>
     </section>

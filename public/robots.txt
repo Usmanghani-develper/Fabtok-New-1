@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fabtok-vpn.vercel.app/sitemap.xml

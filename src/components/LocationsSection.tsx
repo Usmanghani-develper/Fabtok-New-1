@@ -27,9 +27,13 @@ export function LocationsSection({
       >
         <div className="absolute left-1/2 top-0 h-[520px] w-[960px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_30%,rgba(145,123,255,0.22)_0%,rgba(85,200,255,0.08)_42%,transparent_72%)]" />
         <svg
+          width="1200"
+          height="520"
           viewBox="0 0 1200 520"
           fill="none"
           className="h-full w-full opacity-70"
+          aria-hidden="true"
+          focusable="false"
         >
           <defs>
             <linearGradient id="horizonArcGrad" x1="150" y1="220" x2="1050" y2="220" gradientUnits="userSpaceOnUse">

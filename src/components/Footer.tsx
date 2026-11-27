@@ -5,9 +5,28 @@ import { FabTokLogo } from './FabTokLogo';
 
 interface FooterProps {
   onOpenModal: (type: Exclude<InfoModalType, null>) => void;
+  onNavigate: (path: string) => void;
 }
 
-export function Footer({ onOpenModal }: FooterProps) {
+export function Footer({ onOpenModal, onNavigate }: FooterProps) {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    if (path.startsWith('/#')) {
+      if (window.location.pathname !== '/') {
+        onNavigate('/');
+        setTimeout(() => {
+          const el = document.querySelector(path.replace('/', ''));
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      } else {
+        const el = document.querySelector(path.replace('/', ''));
+        el?.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      onNavigate(path);
+    }
+  };
+
   return (
     <footer className="border-t border-white/[0.08] bg-[#08090D] pb-12 pt-16">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
@@ -15,7 +34,11 @@ export function Footer({ onOpenModal }: FooterProps) {
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <a
-              href="#top"
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/');
+              }}
               className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#917BFF] rounded-lg"
             >
               <FabTokLogo />
@@ -35,23 +58,23 @@ export function Footer({ onOpenModal }: FooterProps) {
               <h3 className="text-sm font-semibold text-white">Product</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[#A1A1AE]">
                 <li>
-                  <a href="#features" className="transition-colors hover:text-white">
+                  <a href="/about" onClick={(e) => handleLinkClick(e, '/about')} className="transition-colors hover:text-white">
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a href="/#features" onClick={(e) => handleLinkClick(e, '/#features')} className="transition-colors hover:text-white">
                     Features
                   </a>
                 </li>
                 <li>
-                  <a href="#how-it-works" className="transition-colors hover:text-white">
-                    How It Works
+                  <a href="/blog" onClick={(e) => handleLinkClick(e, '/blog')} className="transition-colors hover:text-white">
+                    Blog
                   </a>
                 </li>
                 <li>
-                  <a href="#locations" className="transition-colors hover:text-white">
+                  <a href="/#locations" onClick={(e) => handleLinkClick(e, '/#locations')} className="transition-colors hover:text-white">
                     Supported Locations
-                  </a>
-                </li>
-                <li>
-                  <a href="#download" className="transition-colors hover:text-white">
-                    Download
                   </a>
                 </li>
               </ul>
@@ -62,27 +85,19 @@ export function Footer({ onOpenModal }: FooterProps) {
               <h3 className="text-sm font-semibold text-white">Resources</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[#A1A1AE]">
                 <li>
-                  <a href="#faq" className="transition-colors hover:text-white">
+                  <a href="/faq" onClick={(e) => handleLinkClick(e, '/faq')} className="transition-colors hover:text-white">
                     FAQs
                   </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal('install-guide')}
-                    className="text-left transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#917BFF] rounded-sm"
-                  >
+                  <a href="/install" onClick={(e) => handleLinkClick(e, '/install')} className="transition-colors hover:text-white">
                     Installation Guide
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal('support')}
-                    className="text-left transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#917BFF] rounded-sm"
-                  >
+                  <a href="/contact" onClick={(e) => handleLinkClick(e, '/contact')} className="transition-colors hover:text-white">
                     Contact Support
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -92,31 +107,19 @@ export function Footer({ onOpenModal }: FooterProps) {
               <h3 className="text-sm font-semibold text-white">Legal</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[#A1A1AE]">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal('privacy')}
-                    className="text-left transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#917BFF] rounded-sm"
-                  >
+                  <a href="/privacy" onClick={(e) => handleLinkClick(e, '/privacy')} className="transition-colors hover:text-white">
                     Privacy Policy
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal('terms')}
-                    className="text-left transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#917BFF] rounded-sm"
-                  >
+                  <a href="/terms" onClick={(e) => handleLinkClick(e, '/terms')} className="transition-colors hover:text-white">
                     Terms of Service
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal('refund')}
-                    className="text-left transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#917BFF] rounded-sm"
-                  >
+                  <a href="/refund" onClick={(e) => handleLinkClick(e, '/refund')} className="transition-colors hover:text-white">
                     Refund Policy
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -128,6 +131,7 @@ export function Footer({ onOpenModal }: FooterProps) {
                 <li>
                   <a
                     href={APK_DOWNLOAD_URL}
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#191A22] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#917BFF]/60 hover:text-[#B29AFF]"
                   >

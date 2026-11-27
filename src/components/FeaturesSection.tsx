@@ -8,10 +8,13 @@ function FeatureIllustration({ id }: { id: FeatureItem['id'] }) {
       <div className="relative flex h-44 w-full items-center justify-center overflow-hidden">
         {/* Vertical geometric pill arches matching reference */}
         <svg
+          width="260"
+          height="140"
           viewBox="0 0 260 140"
           fill="none"
           className="h-36 w-full max-w-[260px]"
           aria-hidden="true"
+          focusable="false"
         >
           <defs>
             <linearGradient id="privArchGrad" x1="0" y1="0" x2="0" y2="140" gradientUnits="userSpaceOnUse">
@@ -45,10 +48,13 @@ function FeatureIllustration({ id }: { id: FeatureItem['id'] }) {
       <div className="relative flex h-44 w-full items-center justify-center overflow-hidden">
         {/* Layered downward geometric chevrons matching reference */}
         <svg
+          width="260"
+          height="140"
           viewBox="0 0 260 140"
           fill="none"
           className="h-36 w-full max-w-[260px]"
           aria-hidden="true"
+          focusable="false"
         >
           <defs>
             <linearGradient id="easyChevGrad" x1="130" y1="10" x2="130" y2="130" gradientUnits="userSpaceOnUse">
@@ -72,10 +78,13 @@ function FeatureIllustration({ id }: { id: FeatureItem['id'] }) {
     <div className="relative flex h-44 w-full items-center justify-center overflow-hidden">
       {/* Electric-blue concentric signal arcs matching reference */}
       <svg
+        width="260"
+        height="140"
         viewBox="0 0 260 140"
         fill="none"
         className="h-36 w-full max-w-[260px]"
         aria-hidden="true"
+        focusable="false"
       >
         <defs>
           <linearGradient id="locArcGrad" x1="130" y1="20" x2="130" y2="135" gradientUnits="userSpaceOnUse">

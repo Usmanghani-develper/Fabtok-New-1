@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface FabTokLogoProps {
   className?: string;
@@ -6,26 +6,31 @@ interface FabTokLogoProps {
 }
 
 export function FabTokLogo({ className = '', size = 'md' }: FabTokLogoProps) {
+  const gradId = useId();
   const iconSize = size === 'sm' ? 'h-7 w-7' : 'h-8 w-8';
+  const dim = size === 'sm' ? 28 : 32;
   const textSize = size === 'sm' ? 'text-base' : 'text-lg';
 
   return (
     <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
       <svg
+        width={dim}
+        height={dim}
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={`${iconSize} shrink-0`}
         aria-hidden="true"
+        focusable="false"
       >
         <defs>
-          <linearGradient id="fabtokMarkGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <linearGradient id={gradId} x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#B29AFF" />
             <stop offset="55%" stopColor="#917BFF" />
             <stop offset="100%" stopColor="#55C8FF" />
           </linearGradient>
         </defs>
-        <rect width="36" height="36" rx="10" fill="url(#fabtokMarkGrad)" />
+        <rect width="36" height="36" rx="10" fill={`url(#${gradId})`} />
         <path
           d="M18 7.5L26 11.1V17.4C26 22.3 22.6 26.7 18 28.5C13.4 26.7 10 22.3 10 17.4V11.1L18 7.5Z"
           fill="#08090D"
@@ -33,7 +38,7 @@ export function FabTokLogo({ className = '', size = 'md' }: FabTokLogoProps) {
         />
         <path
           d="M15.2 14.2H21.4V16.4H17.6V18.1H20.6V20.2H17.6V23.4H15.2V14.2Z"
-          fill="url(#fabtokMarkGrad)"
+          fill={`url(#${gradId})`}
         />
       </svg>
       <span className={`${textSize} font-bold tracking-tight text-white`}>
@@ -44,12 +49,20 @@ export function FabTokLogo({ className = '', size = 'md' }: FabTokLogoProps) {
 }
 
 export function UsaFlagIcon({ className = 'w-6 h-6' }: { className?: string }) {
+  const clipId = useId();
   return (
-    <svg viewBox="0 0 28 28" className={`${className} rounded-full shrink-0`} aria-hidden="true">
-      <clipPath id="usaCircleClip">
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 28 28"
+      className={`${className} rounded-full shrink-0`}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <clipPath id={clipId}>
         <circle cx="14" cy="14" r="14" />
       </clipPath>
-      <g clipPath="url(#usaCircleClip)">
+      <g clipPath={`url(#${clipId})`}>
         <rect width="28" height="28" fill="#FFFFFF" />
         <rect y="0" width="28" height="3.5" fill="#D83848" />
         <rect y="7" width="28" height="3.5" fill="#D83848" />
@@ -68,12 +81,20 @@ export function UsaFlagIcon({ className = 'w-6 h-6' }: { className?: string }) {
 }
 
 export function UkFlagIcon({ className = 'w-6 h-6' }: { className?: string }) {
+  const clipId = useId();
   return (
-    <svg viewBox="0 0 28 28" className={`${className} rounded-full shrink-0`} aria-hidden="true">
-      <clipPath id="ukCircleClip">
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 28 28"
+      className={`${className} rounded-full shrink-0`}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <clipPath id={clipId}>
         <circle cx="14" cy="14" r="14" />
       </clipPath>
-      <g clipPath="url(#ukCircleClip)">
+      <g clipPath={`url(#${clipId})`}>
         <rect width="28" height="28" fill="#1E3A8A" />
         <path d="M0 0L28 28M28 0L0 28" stroke="#FFFFFF" strokeWidth="5" />
         <path d="M0 0L28 28M28 0L0 28" stroke="#DC2626" strokeWidth="2.4" />
