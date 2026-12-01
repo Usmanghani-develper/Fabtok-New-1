@@ -44,7 +44,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Downloading and Installing the Official APK',
         paragraphs: [
-          'To install FabTok VPN, download the official v1.0.0 Android package directly from our verified GitHub release link.',
+          'To install FabTok VPN, download the official v0.1 Android package directly from our verified GitHub release link.',
           'Once downloaded, open the APK file. If prompted by Android, review and permit installation from your browser or file manager settings, then complete the installation.',
         ],
       },

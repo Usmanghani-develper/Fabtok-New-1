@@ -93,7 +93,7 @@ export function DownloadBanner({ selectedLocationId }: DownloadBannerProps) {
               className="inline-flex items-center gap-2 self-start text-sm font-semibold text-[#B29AFF] transition-colors hover:text-white sm:self-auto"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Direct APK v1.0.0</span>
+              <span>Direct APK v0.1</span>
             </a>
           </div>
 

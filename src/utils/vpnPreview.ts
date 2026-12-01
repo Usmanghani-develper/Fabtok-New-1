@@ -64,6 +64,6 @@ export function resolveLocationPreview(
 export function isOfficialApkUrl(url: string): boolean {
   return (
     url === APK_DOWNLOAD_URL &&
-    url.startsWith('https://github.com/Usmanghani-develper/fabtok-vpn/releases/')
+    url.startsWith('https://github.com/Usmanghani-develper/Fabtok-New-1/releases/')
   );
 }

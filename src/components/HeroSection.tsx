@@ -21,7 +21,7 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="bg-hero-cosmos relative overflow-x-clip pb-16 pt-10 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20"
+      className="bg-hero-cosmos relative overflow-x-clip pb-16 pt-24 sm:pb-24 sm:pt-28 lg:pb-28 lg:pt-32"
     >
       <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">

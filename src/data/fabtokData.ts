@@ -1,5 +1,5 @@
 export const APK_DOWNLOAD_URL =
-  'https://github.com/Usmanghani-develper/fabtok-vpn/releases/download/v1.0.0/fabtok-vpn.apk';
+  'https://github.com/Usmanghani-develper/Fabtok-New-1/releases/download/0.1/fabtok.apk';
 
 export const SUPPORT_EMAIL = 'support@fabtokvpn.com';
 
@@ -183,13 +183,13 @@ export const INSTALL_STEPS: InstallStep[] = [
     stepNumber: '01',
     title: 'Download the Official APK',
     description:
-      'Tap any Download APK button on this page to get the official v1.0.0 Android package directly from our GitHub release.',
+      'Tap any Download APK button on this page to get the official v0.1 Android package directly from our GitHub release.',
   },
   {
     stepNumber: '02',
     title: 'Review Android Install Settings',
     description:
-      'Open the downloaded fabtok-vpn.apk file. If prompted by Android, review and allow installation from your browser or file manager.',
+      'Open the downloaded fabtok.apk file. If prompted by Android, review and allow installation from your browser or file manager.',
   },
   {
     stepNumber: '03',
@@ -216,11 +216,11 @@ export interface LegalDocContent {
 export const INFO_MODALS: Record<Exclude<InfoModalType, null>, LegalDocContent> = {
   'install-guide': {
     title: 'Android Installation Guide',
-    subtitle: 'Official setup instructions for FabTok VPN (v1.0.0 APK)',
+    subtitle: 'Official setup instructions for FabTok VPN (v0.1 APK)',
     sections: [
       {
         heading: '1. Download the official release file',
-        body: 'Download fabtok-vpn.apk directly from the official FabTok VPN GitHub release link provided on this website.',
+        body: 'Download fabtok.apk directly from the official FabTok VPN GitHub release link provided on this website.',
       },
       {
         heading: '2. Allow APK installation on Android',

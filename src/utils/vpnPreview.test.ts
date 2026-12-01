@@ -48,7 +48,7 @@ test('resolveLocationPreview resolves USA and UK and falls back to USA', () => {
 test('official APK download URL matches exact expected release path', () => {
   assert.equal(
     APK_DOWNLOAD_URL,
-    'https://github.com/Usmanghani-develper/fabtok-vpn/releases/download/v1.0.0/fabtok-vpn.apk'
+    'https://github.com/Usmanghani-develper/Fabtok-New-1/releases/download/0.1/fabtok.apk'
   );
   assert.equal(isOfficialApkUrl(APK_DOWNLOAD_URL), true);
   assert.equal(isOfficialApkUrl('https://example.com/fake.apk'), false);

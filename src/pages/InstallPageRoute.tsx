@@ -47,7 +47,7 @@ export function InstallPageRoute({ onNavigate }: InstallPageRouteProps) {
             Android Download & Installation Guide
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-[#A1A1AE]">
-            Follow these simple steps to download the official FabTok VPN v1.0.0 APK and connect to USA or UK locations on your Android device.
+            Follow these simple steps to download the official FabTok VPN v0.1 APK and connect to USA or UK locations on your Android device.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ export function InstallPageRoute({ onNavigate }: InstallPageRouteProps) {
                 Verified Official Release
               </div>
               <h2 id="official-apk-heading" className="mt-3 text-2xl font-bold text-white">
-                FabTok VPN v1.0.0 APK
+                FabTok VPN v0.1 APK
               </h2>
               <p className="mt-1 text-sm text-[#A1A1AE]">Direct download from GitHub Releases.</p>
             </div>
@@ -71,7 +71,7 @@ export function InstallPageRoute({ onNavigate }: InstallPageRouteProps) {
               href={APK_DOWNLOAD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Download official FabTok VPN v1.0.0 Android APK from GitHub Releases"
+              aria-label="Download official FabTok VPN v0.1 Android APK from GitHub Releases"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#917BFF] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-[#917BFF]/25 transition-all hover:bg-[#8165ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B29AFF]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />

@@ -251,9 +251,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#08090D] text-white">
-      <Navbar onNavigate={navigateTo} />
+      <Navbar currentPath={currentPath} onNavigate={navigateTo} />
 
-      <main>{renderPage()}</main>
+      <main className={currentPath === '/' ? '' : 'pt-14 sm:pt-16'}>{renderPage()}</main>
 
       <Footer onOpenModal={handleFooterModal} onNavigate={navigateTo} />
 
