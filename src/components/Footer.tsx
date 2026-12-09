@@ -99,6 +99,11 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
                     Contact Support
                   </a>
                 </li>
+                <li>
+                  <a href="/sitemap" onClick={(e) => handleLinkClick(e, '/sitemap')} className="transition-colors hover:text-white">
+                    Sitemap
+                  </a>
+                </li>
               </ul>
             </div>
 

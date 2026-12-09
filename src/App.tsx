@@ -47,6 +47,9 @@ const BlogListingPage = lazy(() =>
 const BlogPostPage = lazy(() =>
   import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage }))
 );
+const SitemapPageRoute = lazy(() =>
+  import('./pages/SitemapPageRoute').then((m) => ({ default: m.SitemapPageRoute }))
+);
 const InfoModal = lazy(() =>
   import('./components/InfoModal').then((m) => ({ default: m.InfoModal }))
 );
@@ -242,6 +245,12 @@ export default function App() {
         return (
           <Suspense fallback={<PageLoadingFallback />}>
             <InstallPageRoute onNavigate={navigateTo} />
+          </Suspense>
+        );
+      case '/sitemap':
+        return (
+          <Suspense fallback={<PageLoadingFallback />}>
+            <SitemapPageRoute onNavigate={navigateTo} />
           </Suspense>
         );
       default:
