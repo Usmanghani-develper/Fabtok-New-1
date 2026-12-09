@@ -1,4 +1,7 @@
-export const SITE_ORIGIN = 'https://fabtok-vpn.vercel.app';
+export const SITE_ORIGIN =
+  typeof window !== 'undefined' && window.location?.origin
+    ? window.location.origin
+    : 'https://ffabtoknew-flame.vercel.app';
 export const DEFAULT_SOCIAL_IMAGE = `${SITE_ORIGIN}/images/fabtok-vpn-social-preview.jpg`;
 export const DEFAULT_SOCIAL_IMAGE_ALT =
   'FabTok VPN Android app preview with USA and UK VPN locations for content creators';

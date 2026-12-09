@@ -3,12 +3,63 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {
+  buildRobotsTxt,
+  buildSitemapXml,
+  resolveRequestOrigin,
+} from './api/_sitemapData.js';
+
+function dynamicSeoFilesPlugin() {
+  const attachMiddleware = (middlewares: {
+    use: (
+      fn: (
+        req: {url?: string; headers: Record<string, string | string[] | undefined>},
+        res: {
+          statusCode: number;
+          setHeader: (name: string, value: string) => void;
+          end: (body: string) => void;
+        },
+        next: () => void
+      ) => void
+    ) => void;
+  }) => {
+    middlewares.use((req, res, next) => {
+      const reqPath = req.url?.split('?')[0];
+      if (reqPath === '/sitemap.xml') {
+        const origin = resolveRequestOrigin(req.headers);
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+        res.end(buildSitemapXml(origin));
+        return;
+      }
+      if (reqPath === '/robots.txt') {
+        const origin = resolveRequestOrigin(req.headers);
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.end(buildRobotsTxt(origin));
+        return;
+      }
+      next();
+    });
+  };
+
+  return {
+    name: 'dynamic-seo-files',
+    configureServer(server: {middlewares: Parameters<typeof attachMiddleware>[0]}) {
+      attachMiddleware(server.middlewares);
+    },
+    configurePreviewServer(server: {middlewares: Parameters<typeof attachMiddleware>[0]}) {
+      attachMiddleware(server.middlewares);
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      dynamicSeoFilesPlugin(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

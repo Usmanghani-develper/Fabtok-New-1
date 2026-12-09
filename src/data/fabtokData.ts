@@ -1,5 +1,5 @@
 export const APK_DOWNLOAD_URL =
-  'https://github.com/Usmanghani-develper/Fabtok-New-1/releases/download/0.1/fabtok.apk';
+  'https://github.com/Usmanghani-develper/Fabtok-New-1/releases/download/0.2/fabtok.apk';
 
 export const SUPPORT_EMAIL = 'support@fabtokvpn.com';
 
@@ -183,7 +183,7 @@ export const INSTALL_STEPS: InstallStep[] = [
     stepNumber: '01',
     title: 'Download the Official APK',
     description:
-      'Tap any Download APK button on this page to get the official v0.1 Android package directly from our GitHub release.',
+      'Tap any Download APK button on this page to get the official v0.2 Android package directly from our GitHub release.',
   },
   {
     stepNumber: '02',
@@ -216,7 +216,7 @@ export interface LegalDocContent {
 export const INFO_MODALS: Record<Exclude<InfoModalType, null>, LegalDocContent> = {
   'install-guide': {
     title: 'Android Installation Guide',
-    subtitle: 'Official setup instructions for FabTok VPN (v0.1 APK)',
+    subtitle: 'Official setup instructions for FabTok VPN (v0.2 APK)',
     sections: [
       {
         heading: '1. Download the official release file',
